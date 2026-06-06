@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Fonts: inline is fine because they never change at runtime */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * Color tokens: @theme WITHOUT inline.
+ * Tailwind v4 generates :root { --color-* } CSS variables.
+ * We can then override them per-theme below.
+ * Default values here are dark mode — overridden by :root block for light.
+ */
+@theme {
+  --color-ink:        #0b0b0f;
+  --color-surface:    #131318;
+  --color-surface-2:  #191921;
+  --color-accent:     #2563eb;
+  --color-accent-dim: #1d4ed8;
+  --color-text:       #eeeef3;
+  --color-text-muted: #64647a;
+  --color-border:     oklch(1 0 0 / 0.08);
+
+  /* legacy aliases kept for existing code */
+  --color-electric-blue: #2563eb;
+  --color-pure-white:    #eeeef3;
+  --color-deep-blue:     #1d4ed8;
+  --color-glass:         oklch(1 0 0 / 0.05);
 }
 
+/* ─── Light mode: override after @theme so cascade wins ──────── */
+:root {
+  --color-ink:        #eeeef4;
+  --color-surface:    #ffffff;
+  --color-surface-2:  #e4e4ec;
+  --color-text:       #0d0d12;
+  --color-text-muted: #5e5e74;
+  --color-border:     oklch(0 0 0 / 0.09);
+  --color-pure-white: #0d0d12;
+  --color-glass:      oklch(0 0 0 / 0.04);
+}
+
+/* ─── Dark mode: html.dark has higher specificity than :root ──── */
+html.dark {
+  --color-ink:        #0b0b0f;
+  --color-surface:    #131318;
+  --color-surface-2:  #191921;
+  --color-text:       #eeeef3;
+  --color-text-muted: #64647a;
+  --color-border:     oklch(1 0 0 / 0.08);
+  --color-pure-white: #eeeef3;
+  --color-glass:      oklch(1 0 0 / 0.05);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
